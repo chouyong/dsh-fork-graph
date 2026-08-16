@@ -8,6 +8,9 @@ lib/
 .planning/
 .codegraph/
 
+# internal task briefs handed between local agents — not part of the plugin
+codex-brief-*.md
+
 # editor / OS
 .DS_Store
 Thumbs.db
