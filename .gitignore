@@ -7,6 +7,7 @@ lib/
 .meta-kim/
 .planning/
 .codegraph/
+.claude/
 
 # internal task briefs handed between local agents — not part of the plugin
 codex-brief-*.md
