@@ -1,0 +1,20 @@
+node_modules/
+lib/
+*.tsbuildinfo
+.tsbuildinfo
+
+# local tooling state, not part of the plugin
+.meta-kim/
+.planning/
+.codegraph/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# logs
+npm-debug.log*
+*.log

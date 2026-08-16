@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="266" viewBox="0 0 460 266" role="img" aria-label="dsh-fork-graph panel preview (dark)">
+<rect x="0.5" y="0.5" width="459" height="265" rx="10" fill="#1c1f24" stroke="rgba(255,255,255,0.16)"/>
+<text x="18" y="22" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12" fill="#9aa0aa">Conversation branches</text>
+<rect x="6" y="180.0" width="448" height="34" rx="6" fill="rgba(255,255,255,0.07)"/>
+<g transform="translate(0 30)">
+<path d="M 18 31 L 18 65" fill="none" stroke="#4d6bfe" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 18 65 L 18 99" fill="none" stroke="#4d6bfe" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 18 99 L 18 133" fill="none" stroke="#4d6bfe" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 18 65 C 18 99 36 82 36 99 L 36 167" fill="none" stroke="#e0724a" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M 18 31 C 18 65 54 48 54 65 L 54 201" fill="none" stroke="#2fa27f" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="18.0" cy="31.0" r="4.5" fill="#1c1f24" stroke="#4d6bfe" stroke-width="1.7"/>
+<circle cx="18.0" cy="65.0" r="4.5" fill="#1c1f24" stroke="#4d6bfe" stroke-width="1.7"/>
+<circle cx="18.0" cy="99.0" r="4.5" fill="#1c1f24" stroke="#4d6bfe" stroke-width="1.7"/>
+<circle cx="18.0" cy="133.0" r="4.5" fill="#1c1f24" stroke="#4d6bfe" stroke-width="1.7"/>
+<circle cx="36.0" cy="167.0" r="6" fill="#e0724a" stroke="#e0724a" stroke-width="2.4"/>
+<circle cx="54.0" cy="201.0" r="4.5" fill="#1c1f24" stroke="#2fa27f" stroke-width="1.7"/>
+</g>
+<text x="90" y="65.0" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="400" fill="#e8eaed">Fix flaky auth test</text>
+<rect x="223.4" y="53.0" width="86.8" height="16" rx="4" fill="rgba(255,255,255,0.10)"/><text x="266.8" y="64.5" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#9aa0aa" text-anchor="middle">forks into 2</text>
+<text x="90" y="99.0" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="400" fill="#e8eaed">Try mocking the clock</text>
+<rect x="236.6" y="87.0" width="86.8" height="16" rx="4" fill="rgba(255,255,255,0.10)"/><text x="280.0" y="98.5" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#9aa0aa" text-anchor="middle">forks into 2</text>
+<text x="90" y="133.0" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="400" fill="#e8eaed">Narrow to a race in refresh</text>
+<text x="90" y="167.0" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="400" fill="#e8eaed">Audit token refresh</text>
+<rect x="223.4" y="155.0" width="61.2" height="16" rx="4" fill="rgba(255,255,255,0.10)"/><text x="254.0" y="166.5" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#9aa0aa" text-anchor="middle">subagent</text>
+<text x="90" y="201.0" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="600" fill="#e8eaed">Instead: widen the timeout</text>
+<rect x="269.6" y="189.0" width="54.8" height="16" rx="4" fill="rgba(77,107,254,0.16)"/><text x="297.0" y="200.5" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#4d6bfe" text-anchor="middle">current</text>
+<rect x="328.4" y="189.0" width="54.8" height="16" rx="4" fill="rgba(47,162,127,0.16)"/><text x="355.8" y="200.5" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5" fill="#2fa27f" text-anchor="middle">running</text>
+<text x="90" y="235.0" font-family="'SF Pro Text', -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="400" fill="#e8eaed">Rewrite as integration test</text>
+</svg>

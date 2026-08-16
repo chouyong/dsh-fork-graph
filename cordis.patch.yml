@@ -1,0 +1,9 @@
+# Layer applied when a profile lists this bundle.
+#
+# The row mounts the package by NAME (not a relative path) so Node's module
+# resolution finds the installed copy. Mounting the node half is also what makes
+# the host's client-module scan discover the `dsh.client` browser bundle, which
+# is where the whole feature actually lives.
+- insert:
+    - id: fork-graph
+      name: dsh-fork-graph
