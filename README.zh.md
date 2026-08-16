@@ -15,7 +15,12 @@
   <img alt="分支面板：Git 风格轨道，血缘中每个会话一行" src="assets/preview-light.svg" width="460">
 </picture>
 
-*此图由插件自己的布局代码生成（`scripts/render-preview.ts`），所以它不会和实际渲染结果脱节。*
+<p>
+  <img alt="真实 DSH Web 会话：分支触发器内联在会话标题栏" src="assets/screenshot-trigger.png" width="460">
+  <img alt="真实 DSH Web 会话：展开后的分支图面板" src="assets/screenshot-panel.png" width="460">
+</p>
+
+*上面的 SVG 由插件自己的布局代码生成（`scripts/render-preview.ts`）；两张 PNG 是真实运行中的 DSH Web 截图。*
 
 ## 为什么需要它
 
@@ -56,6 +61,16 @@ allowBuilds:
 
 然后重新执行 `add`。如果你希望后续推送不影响本机实际运行的代码，就锁定 commit：`github:chouyong/dsh-fork-graph#<sha>`。
 
+如果 git 安装已经进入 `prepare`，但因为 DSH 已发布包请求未发布的 `@deepseek-ai/dsh-compact` 而失败，请改用预构建 tarball：
+
+```sh
+cd path/to/dsh-fork-graph
+npm install --ignore-scripts --legacy-peer-deps
+npm run build
+npm pack
+dsh plugin --profile web add ./dsh-fork-graph-0.1.0.tgz
+```
+
 卸载：
 
 ```sh
@@ -78,7 +93,7 @@ DSH 的 `SessionStore.fork(source, boundary)` 会用父会话事件日志的一�
 
 直说，因为其中几条你大概率会在意：
 
-- **尚未在真实运行的 DSH Web 中做端到端验证。** 已经验证的是：针对已发布的 `0.0.1-rc.1` 声明做的类型契约检查、覆盖布局与插件行为的 64 个单元测试、以及针对构建产物的断言（module-loader banner、React 未被打包、每个 `require` 都能被宿主模块表应答）。如果你遇到加载错误，请[提 issue](https://github.com/chouyong/dsh-fork-graph/issues) —— 那正是这条缺口。
+- **已在真实运行的 DSH Web 中完成端到端验证。** 2026-08-16 使用 DSH `0.1.0-rc.5`、Web profile 中安装的本地构建 tarball、真实 Edge 浏览器、一个完成的父会话和两个完成的兄弟 fork 验证通过。插件响应 HTTP 200，console error、page error、失败请求均为 0；真实面板显示两条轨道、分叉曲线、三个节点和当前会话高亮。验证环境先按 README 要求构建了 DSH 源码；插件 git `prepare` 触达未发布的 `@deepseek-ai/dsh-compact` 依赖后改用预构建 tarball fallback，插件源码本身无需改动。
 - **不显示 fork 发生在第几轮。** DSH 在持久化 header 里记了子会话继承了**多少个**事件（`seedLength`），但没有把它送到浏览器。所以图能告诉你 B 从 A fork 出来，还不能告诉你那是在 A 的第 7 轮。
 - **语言跟随文档，而非 DSH 的 locale 服务。** `@deepseek-ai/dsh-client-locale` 目前无法从 npm 安装（见下），所以文案是自包含的，读 `<html lang>` / `navigator.language`。切换语言会在下一次渲染生效。
 - **空白叶子会话被隐藏**（侧边栏也隐藏它们），但你当前所在的那个例外。有子节点的空白会话会保留 —— 丢掉它会让真实分支变成孤儿。被隐藏的数量会在面板里显示出来，而不是静默丢弃。

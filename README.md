@@ -15,7 +15,12 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) Web 
   <img alt="The branch panel: a git-style rail with one row per session in the lineage" src="assets/preview-light.svg" width="460">
 </picture>
 
-*Rendered by the plugin's own layout code (`scripts/render-preview.ts`), so the picture cannot drift from what it actually draws.*
+<p>
+  <img alt="Real DSH Web session with the branch trigger inline in the conversation header" src="assets/screenshot-trigger.png" width="460">
+  <img alt="Real DSH Web session with the expanded branch graph panel" src="assets/screenshot-panel.png" width="460">
+</p>
+
+*The SVG above is rendered by the plugin's own layout code (`scripts/render-preview.ts`); the two PNGs are genuine captures from a running DSH Web session.*
 
 ## Why
 
@@ -56,6 +61,16 @@ allowBuilds:
 
 then run the `add` again. Pin a commit (`github:chouyong/dsh-fork-graph#<sha>`) if you want later pushes to have no effect on what runs on your machine.
 
+If the git install reaches `prepare` but fails because the published DSH packages request the unpublished `@deepseek-ai/dsh-compact`, install the prebuilt tarball instead:
+
+```sh
+cd path/to/dsh-fork-graph
+npm install --ignore-scripts --legacy-peer-deps
+npm run build
+npm pack
+dsh plugin --profile web add ./dsh-fork-graph-0.1.0.tgz
+```
+
 To remove:
 
 ```sh
@@ -78,7 +93,7 @@ The plugin contributes one entry to the `conversation.session.header.actions` sl
 
 Stated plainly, because some of them will matter to you:
 
-- **Not verified end-to-end in a running DSH Web instance.** What *is* verified: the type contracts against the published `0.0.1-rc.1` declarations, 64 unit tests covering layout and plugin behaviour, and assertions on the built artifact proving it matches DSH's plugin-loader contract (module-loader banner, no bundled React, every `require` answerable by the shell module table). If you hit a load error, please [open an issue](https://github.com/chouyong/dsh-fork-graph/issues) — that is exactly the gap.
+- **Verified end-to-end in a running DSH Web instance.** On 2026-08-16 this was verified with DSH `0.1.0-rc.5`, a locally built tarball installed in the Web profile, an actual Edge browser, one completed parent conversation, and two completed sibling forks. The plugin response was HTTP 200, with zero console errors, page errors, or failed requests; the real panel showed two lanes, a fork curve, three nodes, and the current-session highlight. The validation environment needed the README-required DSH source build first, and the plugin used the prebuilt tarball fallback after git `prepare` reached the unpublished `@deepseek-ai/dsh-compact` dependency; no plugin source changes were needed.
 - **The fork point is not shown.** DSH records *how many* events a child inherited (`seedLength`) in the durable header, but does not surface it to the browser. So the graph can tell you B forked from A; it cannot yet tell you it happened at A's turn 7.
 - **Language follows the document, not DSH's locale service.** `@deepseek-ai/dsh-client-locale` cannot currently be installed from npm (see below), so the copy is self-contained and reads `<html lang>` / `navigator.language`. A language switch is picked up on the next render.
 - **Blank leaf sessions are hidden** (the sidebar hides them too), except the one you are in. A blank session that has children is kept — dropping it would orphan a real branch. The count of hidden ones is shown in the panel rather than silently dropped.
